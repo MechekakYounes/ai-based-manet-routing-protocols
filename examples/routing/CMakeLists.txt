@@ -77,20 +77,6 @@ build_example(
 )
 
 build_example(
-  NAME manet-routing-compare
-  SOURCE_FILES manet-routing-compare.cc
-  LIBRARIES_TO_LINK
-    ${libwifi}
-    ${libdsr}
-    ${libdsdv}
-    ${libaodv}
-    ${libolsr}
-    ${libinternet}
-    ${libapplications}
-    ${libflow-monitor}
-)
-
-build_example(
   NAME ripng-simple-network
   SOURCE_FILES ripng-simple-network.cc
   LIBRARIES_TO_LINK

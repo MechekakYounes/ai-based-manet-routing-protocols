@@ -4,18 +4,25 @@
 #include "ns3/nstime.h"
 #include "ns3/output-stream-wrapper.h"
 #include "ns3/ptr.h"
+#include "ns3/node.h"  
 
 #include <list>
 #include <map>
 #include <utility>
 #include <vector>
-namespace ns3 { namespace aomdv {
-    double EnergyFractionOfAddress (Ipv4Address addr);   // declaration only
-}}
+
 namespace ns3
-{
+{                
+class WifiNetDevice; 
+namespace energy {
+class EnergySourceContainer; 
+}
 namespace aomdv
 {
+double EnergyFractionOfAddress (Ipv4Address addr); 
+double LinkQuality (Ipv4Address a, Ipv4Address b, double txRange);
+double Congestion (Ipv4Address addr);
+double Density (Ptr<Node> self, double txRange);
 
 struct AomdvPath
 {
@@ -72,11 +79,18 @@ class RoutingTable
     void Print(Ptr<OutputStreamWrapper> stream) const;
     void PrintWithEnergy (Ptr<OutputStreamWrapper> stream) const;
 
+
     std::vector<std::pair<Ipv4Address, uint32_t>> InvalidateRoutesWithNextHop(Ipv4Address brokenNextHop);
     bool InvalidateRoute(Ipv4Address dst, uint32_t seqNo);
+    void LogMetricsForDestination (Ipv4Address dst) const;
+    void SetLoggingContext (Ptr<Node> node, Ipv4Address selfAddr, double txRange);
+    static void SetGlobalEnergySources (const ns3::energy::EnergySourceContainer& sources);
 
   private:
     std::map<Ipv4Address, RoutingTableEntry> m_ipv4AddressEntry;
+    Ptr<Node>    m_node;
+    Ipv4Address  m_selfAddr;
+    double       m_txRange = 150.0;
 };
 
 } // namespace aomdv

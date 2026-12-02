@@ -12,6 +12,10 @@
 #include "ns3/nstime.h"
 #include "ns3/udp-socket-factory.h"
 #include "ns3/uinteger.h"
+#include "ns3/double.h"       
+#include "ns3/boolean.h"      
+#include "ns3/uinteger.h"    
+#include "aomdv-metrics-logger.h"   
 
 namespace ns3
 {
@@ -33,6 +37,11 @@ RoutingProtocol::GetTypeId()
                                           UintegerValue(3),
                                           MakeUintegerAccessor(&RoutingProtocol::m_maxPaths),
                                           MakeUintegerChecker<uint32_t>(1, 8))
+                            .AddAttribute("TxRangeMeters",
+                                          "Transmission range in meters",
+                                          DoubleValue(150.0),
+                                          MakeDoubleAccessor(&RoutingProtocol::m_txRange),
+                                          MakeDoubleChecker<double>(0.0))
                             .AddAttribute("ActiveRouteTimeout",
                                           "Period of time a route is considered valid",
                                           TimeValue(Seconds(30)),
@@ -86,6 +95,9 @@ RoutingProtocol::Start()
         ScheduleHello();
     }
     SchedulePurge();
+    m_routingTable.SetLoggingContext (GetObject<Node> (),
+                                  m_ipv4->GetAddress (1, 0).GetLocal (),
+                                  m_txRange);
 }
 
 Ptr<Ipv4Route>
@@ -109,6 +121,8 @@ RoutingProtocol::RouteOutput(Ptr<Packet> p,const Ipv4Header& header,
         if (entry.GetBestPath(best))
         {
             sockerr = Socket::ERROR_NOTERROR;
+            if (MetricsLogger::IsEnabled ())
+                m_routingTable.LogMetricsForDestination (dst);
             return BuildRoute(dst, best);
         }
     }
@@ -329,6 +343,7 @@ RoutingProtocol::SendReply(const RreqHeader& rreqHeader, RoutingTableEntry& toOr
     rrep.SetDstSeqNo(m_seqNo);
     rrep.SetHopCount(0);
     rrep.SetLifeTime(m_myRouteTimeout);
+    rrep.AddHop (rrep.GetDst()); 
 
     AomdvPath best(Ipv4Address::GetZero(), 0, Seconds(0));
     if (!toOrigin.GetBestPath(best))

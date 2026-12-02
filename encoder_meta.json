@@ -1,0 +1,20 @@
+{
+  "features_kept": [
+    "energy_frac",
+    "link_quality",
+    "density_norm",
+    "hop_count_n"
+  ],
+  "features_dropped": [],
+  "n_features": 4,
+  "latent_dim": 2,
+  "max_hops": 11,
+  "test_mse": 0.008778001181781292,
+  "test_rmse": 0.09369098772977737,
+  "per_feature_mse": {
+    "energy_frac": 0.0074767074547708035,
+    "link_quality": 0.0010175161296501756,
+    "density_norm": 0.012974617071449757,
+    "hop_count_n": 0.01364316139370203
+  }
+}

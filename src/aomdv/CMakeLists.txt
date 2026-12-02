@@ -5,11 +5,13 @@ build_lib(
     model/aomdv-rtable.cc
     model/aomdv-packet.cc
     helper/aomdv-helper.cc
+    model/aomdv-metrics-logger.cc 
   HEADER_FILES
     model/aomdv-routing-protocol.h
     model/aomdv-rtable.h
     model/aomdv-packet.h
     helper/aomdv-helper.h
+    model/aomdv-metrics-logger.h 
   LIBRARIES_TO_LINK
     ${libinternet}
     ${libwifi}

@@ -74,6 +74,7 @@ class RoutingProtocol : public Ipv4RoutingProtocol
     Timer m_purgeTimer;
 
     Ptr<UniformRandomVariable> m_uniformRandomVariable;
+    double m_txRange = 150.0;  
 
     void Start();
     void SendRequest(Ipv4Address dst);
@@ -90,7 +91,6 @@ class RoutingProtocol : public Ipv4RoutingProtocol
 
     bool IsMyOwnAddress(Ipv4Address src) const;
     Ipv4Address GetLocalAddress(Ptr<Socket> socket) const;
-
     Ptr<Ipv4Route> BuildRoute(Ipv4Address dst, const AomdvPath& path) const;
 
     void SchedulePurge();
