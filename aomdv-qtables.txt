@@ -1,0 +1,142 @@
+Node 0:
+  to 10.1.1.50  binsVisited=9  epsilon=0.05
+Node 1:
+  to 10.1.1.12  binsVisited=1  epsilon=0.05
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+  to 10.1.1.1  binsVisited=3  epsilon=0.05
+Node 2:
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+Node 3:
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+Node 4:
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+  to 10.1.1.1  binsVisited=2  epsilon=0.05
+Node 5:
+  (no Q-tables built — no decisions made)
+Node 6:
+  to 10.1.1.12  binsVisited=1  epsilon=0.05
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+Node 7:
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+Node 8:
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+Node 9:
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+Node 10:
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+Node 11:
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+Node 12:
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+  to 10.1.1.1  binsVisited=2  epsilon=0.05
+Node 13:
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+Node 14:
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+Node 15:
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+Node 16:
+  to 10.1.1.12  binsVisited=1  epsilon=0.05
+  to 10.1.1.1  binsVisited=0  epsilon=0.05
+Node 17:
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+Node 18:
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+Node 19:
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+Node 20:
+  to 10.1.1.28  binsVisited=1  epsilon=0.05
+  to 10.1.1.50  binsVisited=2  epsilon=0.05
+Node 21:
+  to 10.1.1.50  binsVisited=0  epsilon=0.05
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+Node 22:
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+Node 23:
+  (no Q-tables built — no decisions made)
+Node 24:
+  to 10.1.1.50  binsVisited=0  epsilon=0.05
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+Node 25:
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+Node 26:
+  to 10.1.1.1  binsVisited=2  epsilon=0.05
+  to 10.1.1.50  binsVisited=1  epsilon=0.10577
+Node 27:
+  to 10.1.1.35  binsVisited=1  epsilon=0.05
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+Node 28:
+  to 10.1.1.50  binsVisited=1  epsilon=0.196124
+  to 10.1.1.1  binsVisited=2  epsilon=0.05
+Node 29:
+  to 10.1.1.1  binsVisited=0  epsilon=0.05
+  to 10.1.1.22  binsVisited=1  epsilon=0.05
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+Node 30:
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+Node 31:
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+  to 10.1.1.1  binsVisited=2  epsilon=0.05
+Node 32:
+  to 10.1.1.1  binsVisited=1  epsilon=0.171625
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+Node 33:
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+Node 34:
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+Node 35:
+  (no Q-tables built — no decisions made)
+Node 36:
+  to 10.1.1.1  binsVisited=1  epsilon=0.239417
+Node 37:
+  to 10.1.1.27  binsVisited=1  epsilon=0.05
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+  to 10.1.1.3  binsVisited=0  epsilon=0.05
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+Node 38:
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+  to 10.1.1.5  binsVisited=1  epsilon=0.05
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+Node 39:
+  to 10.1.1.1  binsVisited=3  epsilon=0.05
+  to 10.1.1.50  binsVisited=4  epsilon=0.05
+Node 40:
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+  to 10.1.1.29  binsVisited=1  epsilon=0.191924
+Node 41:
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+Node 42:
+  (no Q-tables built — no decisions made)
+Node 43:
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+  to 10.1.1.1  binsVisited=0  epsilon=0.05
+Node 44:
+  to 10.1.1.1  binsVisited=4  epsilon=0.05
+  to 10.1.1.50  binsVisited=2  epsilon=0.05
+Node 45:
+  to 10.1.1.1  binsVisited=0  epsilon=0.05
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+Node 46:
+  to 10.1.1.50  binsVisited=1  epsilon=0.0678095
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+Node 47:
+  to 10.1.1.4  binsVisited=1  epsilon=0.05
+  to 10.1.1.1  binsVisited=1  epsilon=0.05
+  to 10.1.1.50  binsVisited=2  epsilon=0.05
+Node 48:
+  to 10.1.1.50  binsVisited=1  epsilon=0.05
+  to 10.1.1.1  binsVisited=2  epsilon=0.05
+Node 49:
+  to 10.1.1.1  binsVisited=9  epsilon=0.05

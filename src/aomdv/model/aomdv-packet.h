@@ -72,6 +72,8 @@ class RreqHeader : public Header
     uint32_t GetDstSeqNo() const;
     uint32_t GetOriginSeqNo() const;
     uint32_t GetHopCount() const;
+    void AddHop(Ipv4Address a);
+    const std::vector<Ipv4Address>& GetHopList() const;
 
   private:
     uint32_t m_requestID;
@@ -80,6 +82,8 @@ class RreqHeader : public Header
     Ipv4Address m_origin;
     uint32_t m_originSeqNo;
     uint32_t m_hopCount;
+    std::vector<Ipv4Address> m_hopList;
+
 
 };
 
@@ -103,6 +107,8 @@ class RrepHeader : public Header
     void SetLifeTime(Time t);
     void AddHop (Ipv4Address a);
     const std::vector<Ipv4Address>& GetHopList () const;
+    void SetRoute(const std::vector<Ipv4Address>& route);
+    const std::vector<Ipv4Address>& GetRoute() const;
 
 
     void AddPathNode(Ipv4Address a);
@@ -120,8 +126,8 @@ class RrepHeader : public Header
     Ipv4Address m_origin;
     uint32_t m_hopCount;
     Time m_lifeTime;
-    std::vector<Ipv4Address> m_pathList; // for multipath implementation
     std::vector<Ipv4Address> m_hopList;
+    std::vector<Ipv4Address> m_route;
 };
 
 class RerrHeader : public Header

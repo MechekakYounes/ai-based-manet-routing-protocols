@@ -78,6 +78,12 @@ class RoutingTable
     void Purge();
     void Print(Ptr<OutputStreamWrapper> stream) const;
     void PrintWithEnergy (Ptr<OutputStreamWrapper> stream) const;
+    double GetLinkQuality (Ipv4Address from, Ipv4Address to) const {
+        return ::ns3::aomdv::LinkQuality (from, to, m_txRange);
+    }
+    double GetDensity (Ptr<Node> self) const {
+        return ::ns3::aomdv::Density (self, m_txRange);
+    }
 
 
     std::vector<std::pair<Ipv4Address, uint32_t>> InvalidateRoutesWithNextHop(Ipv4Address brokenNextHop);

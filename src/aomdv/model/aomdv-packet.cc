@@ -129,7 +129,6 @@ RreqHeader::RreqHeader()
       m_origin(),
       m_originSeqNo(0),
       m_hopCount(0)
-      // NOTE: RreqHeader has no m_hopList — do not initialize one.
 {
 }
 
@@ -157,30 +156,46 @@ RreqHeader::Print(std::ostream& os) const
        << " hops=" << m_hopCount;
 }
 
+void
+RreqHeader::AddHop(Ipv4Address a)
+{
+    m_hopList.push_back(a);
+}
+
+const std::vector<Ipv4Address>&
+RreqHeader::GetHopList() const
+{
+    return m_hopList;
+}
+
 uint32_t
 RreqHeader::GetSerializedSize() const
 {
-    return 24;
+    return 24 + static_cast<uint32_t>(m_hopList.size()) * 4;
 }
 
 void
 RreqHeader::Serialize(Buffer::Iterator i) const
 {
-    i.WriteU8(0); // reserved/flags byte in this compact format
-    i.WriteU8(0);
+    i.WriteU8(static_cast<uint8_t>(m_hopList.size())); // byte 0: list length
+    i.WriteU8(0);                                      // byte 1: reserved
     i.WriteHtonU16(static_cast<uint16_t>(m_hopCount));
     i.WriteHtonU32(m_requestID);
     WriteTo(i, m_dst);
     i.WriteHtonU32(m_dstSeqNo);
     WriteTo(i, m_origin);
     i.WriteHtonU32(m_originSeqNo);
+    for (const auto& addr : m_hopList)
+    {
+        WriteTo(i, addr);
+    }
 }
 
 uint32_t
 RreqHeader::Deserialize(Buffer::Iterator start)
 {
     auto i = start;
-    i.ReadU8();
+    uint8_t pathCount = i.ReadU8();
     i.ReadU8();
     m_hopCount   = i.ReadNtohU16();
     m_requestID  = i.ReadNtohU32();
@@ -188,6 +203,14 @@ RreqHeader::Deserialize(Buffer::Iterator start)
     m_dstSeqNo   = i.ReadNtohU32();
     ReadFrom(i, m_origin);
     m_originSeqNo = i.ReadNtohU32();
+
+    m_hopList.clear();
+    for (uint8_t k = 0; k < pathCount; ++k)
+    {
+        Ipv4Address addr;
+        ReadFrom(i, addr);
+        m_hopList.push_back(addr);
+    }
     return i.GetDistanceFrom(start);
 }
 
@@ -248,17 +271,16 @@ RrepHeader::GetHopList() const
     return m_hopList;
 }
 
-// Compatibility wrappers — remove once all call sites use AddHop/GetHopList
 void
-RrepHeader::AddPathNode(Ipv4Address a)
+RrepHeader::SetRoute(const std::vector<Ipv4Address>& route)
 {
-    m_hopList.push_back(a);
+    m_route = route;
 }
 
-std::vector<Ipv4Address>
-RrepHeader::GetPathList() const
+const std::vector<Ipv4Address>&
+RrepHeader::GetRoute() const
 {
-    return m_hopList;
+    return m_route;
 }
 
 void
@@ -273,20 +295,24 @@ RrepHeader::Print(std::ostream& os) const
 uint32_t
 RrepHeader::GetSerializedSize() const
 {
-    return 20 + static_cast<uint32_t>(m_hopList.size()) * 4;
+    return 20 + static_cast<uint32_t>(m_hopList.size() + m_route.size()) * 4;
 }
 
 void
 RrepHeader::Serialize(Buffer::Iterator i) const
 {
     i.WriteU8(static_cast<uint8_t>(m_hopList.size()));
-    i.WriteU8(0);
+    i.WriteU8(static_cast<uint8_t>(m_route.size()));
     i.WriteHtonU16(static_cast<uint16_t>(m_hopCount));
     WriteTo(i, m_dst);
     i.WriteHtonU32(m_dstSeqNo);
     WriteTo(i, m_origin);
     i.WriteHtonU32(static_cast<uint32_t>(m_lifeTime.GetMilliSeconds()));
     for (const auto& addr : m_hopList)
+    {
+        WriteTo(i, addr);
+    }
+    for (const auto& addr : m_route)
     {
         WriteTo(i, addr);
     }
@@ -297,7 +323,7 @@ RrepHeader::Deserialize(Buffer::Iterator start)
 {
     auto i = start;
     uint8_t pathCount = i.ReadU8();
-    i.ReadU8();
+    uint8_t routeCount = i.ReadU8();
     m_hopCount = i.ReadNtohU16();
     ReadFrom(i, m_dst);
     m_dstSeqNo = i.ReadNtohU32();
@@ -311,6 +337,14 @@ RrepHeader::Deserialize(Buffer::Iterator start)
         Ipv4Address addr;
         ReadFrom(i, addr);
         m_hopList.push_back(addr);
+    }
+
+    m_route.clear();
+    for (uint8_t k = 0; k < routeCount; ++k)
+    {
+        Ipv4Address addr;
+        ReadFrom(i, addr);
+        m_route.push_back(addr);
     }
 
     return i.GetDistanceFrom(start);

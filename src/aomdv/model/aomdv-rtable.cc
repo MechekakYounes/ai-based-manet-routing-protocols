@@ -220,7 +220,7 @@ RoutingTable::SetGlobalEnergySources (const ns3::energy::EnergySourceContainer& 
 double
 EnergyFractionOfAddress (Ipv4Address addr)
 {
-    // 1. Resolve IPv4 → Ptr<Node> via NodeMap() (this works)
+    //Resolve IPv4 Ptr<Node> via NodeMap() (this works)
     const auto& nodeMap = NodeMap ();
     auto it = nodeMap.find (addr.Get ());
     if (it == nodeMap.end ()) return 1.0;

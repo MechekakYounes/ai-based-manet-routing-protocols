@@ -12,6 +12,8 @@ build_lib(
     model/aomdv-packet.h
     helper/aomdv-helper.h
     model/aomdv-metrics-logger.h 
+    model/aomdv-qlearning.h
+    model/encoder_weights.h
   LIBRARIES_TO_LINK
     ${libinternet}
     ${libwifi}

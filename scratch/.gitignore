@@ -6,3 +6,5 @@
 !subdir/
 !scratch-simulator.cc
 !CMakeLists.txt
+!aomdv.cc
+!aomdv-logger.cc
